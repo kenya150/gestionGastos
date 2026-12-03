@@ -1,0 +1,299 @@
+@import "tailwindcss";
+
+:root {
+  --surface-canvas: #f4f7fb;
+  --surface-card: #ffffff;
+  --surface-panel: #eaf0f6;
+  --border-line: #d9e2eb;
+  --border-line-strong: #bac9d7;
+  --ink-primary: #102a43;
+  --ink-muted: #62748a;
+
+  --accent-emerald: #2878c7;
+  --accent-emerald-hover: #1d649e;
+  --accent-emerald-soft: #dceefa;
+  --accent-emerald-ink: #155a96;
+
+  --btn-emerald-bg: #2878c7;
+  --btn-emerald-hover: #1d649e;
+  --btn-emerald-fg: #ffffff;
+
+  --accent-amber: #e06c58;
+  --accent-amber-soft: #fde8e2;
+  --accent-amber-ink: #9e4638;
+
+  --btn-amber-bg: #c95f4c;
+  --btn-amber-hover: #a84b3b;
+  --btn-amber-fg: #ffffff;
+
+  --accent-danger: #bd3f5a;
+  --accent-danger-hover: #9e3048;
+  --accent-danger-soft: #fae2e7;
+  --accent-danger-ink: #8f3047;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --surface-canvas: #102033;
+    --surface-card: #172a43;
+    --surface-panel: #203954;
+    --border-line: #304862;
+    --border-line-strong: #496681;
+    --ink-primary: #f4f7fb;
+    --ink-muted: #b1c0cd;
+
+    --accent-emerald: #73b9ec;
+    --accent-emerald-hover: #96cafa;
+    --accent-emerald-soft: #183d57;
+    --accent-emerald-ink: #bce1fb;
+
+    --btn-emerald-bg: #73b9ec;
+    --btn-emerald-hover: #96cafa;
+    --btn-emerald-fg: #102033;
+
+    --accent-amber: #f19a87;
+    --accent-amber-soft: #50332d;
+    --accent-amber-ink: #ffd1c7;
+
+    --btn-amber-bg: #f19a87;
+    --btn-amber-hover: #f7b4a5;
+    --btn-amber-fg: #102033;
+
+    --accent-danger: #ee7f99;
+    --accent-danger-hover: #f59aac;
+    --accent-danger-soft: #502937;
+    --accent-danger-ink: #ffc2cf;
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--surface-canvas);
+  --color-surface: var(--surface-card);
+  --color-panel: var(--surface-panel);
+  --color-line: var(--border-line);
+  --color-line-strong: var(--border-line-strong);
+  --color-text: var(--ink-primary);
+  --color-muted: var(--ink-muted);
+
+  --color-emerald: var(--accent-emerald);
+  --color-emerald-hover: var(--accent-emerald-hover);
+  --color-emerald-soft: var(--accent-emerald-soft);
+  --color-emerald-ink: var(--accent-emerald-ink);
+
+  --color-btn-emerald: var(--btn-emerald-bg);
+  --color-btn-emerald-hover: var(--btn-emerald-hover);
+  --color-btn-emerald-fg: var(--btn-emerald-fg);
+
+  --color-amber: var(--accent-amber);
+  --color-amber-soft: var(--accent-amber-soft);
+  --color-amber-ink: var(--accent-amber-ink);
+
+  --color-btn-amber: var(--btn-amber-bg);
+  --color-btn-amber-hover: var(--btn-amber-hover);
+  --color-btn-amber-fg: var(--btn-amber-fg);
+
+  --color-danger: var(--accent-danger);
+  --color-danger-hover: var(--accent-danger-hover);
+  --color-danger-soft: var(--accent-danger-soft);
+  --color-danger-ink: var(--accent-danger-ink);
+
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    scrollbar-color: var(--border-line-strong) var(--surface-canvas);
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    caret-color: var(--accent-emerald);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: var(--ink-primary);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--accent-emerald-soft);
+    color: var(--accent-emerald-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-emerald);
+    outline-offset: 2px;
+  }
+
+  a {
+    text-underline-offset: 3px;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+
+@keyframes panel-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes item-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes curtain-reveal {
+  from {
+    clip-path: inset(0 0 100% 0 round 1rem);
+    transform: translateY(-4px);
+  }
+  to {
+    clip-path: inset(0 0 0% 0 round 1rem);
+    transform: translateY(0);
+  }
+}
+
+@keyframes reduced-fade-in {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reduced-fade-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.motion-toast-in {
+  animation: toast-in 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.motion-toast-out {
+  animation: toast-out 160ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+.motion-panel-in {
+  animation: panel-reveal 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.motion-curtain-in {
+  animation: curtain-reveal 210ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.motion-item-in {
+  animation: item-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.motion-bar {
+  transform-origin: left center;
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 220ms ease;
+  will-change: transform;
+}
+
+.motion-press {
+  transition:
+    transform 110ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.motion-press:active {
+  transform: scale(0.985);
+}
+
+.motion-glyph-child {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-glyph-parent:hover .motion-glyph-child {
+    transform: translateY(-1.5px);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-toast-in,
+  .motion-panel-in,
+  .motion-item-in {
+    animation: reduced-fade-in 120ms ease-out both;
+  }
+
+  .motion-curtain-in {
+    animation: none;
+    clip-path: none;
+    transform: none;
+  }
+
+  .motion-toast-out {
+    animation: reduced-fade-out 100ms ease-in both;
+  }
+
+  .motion-bar {
+    transition: background-color 150ms ease;
+  }
+
+  .motion-press,
+  .motion-press:active,
+  .motion-glyph-parent:hover .motion-glyph-child {
+    transform: none;
+  }
+}
