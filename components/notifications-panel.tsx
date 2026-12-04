@@ -36,11 +36,11 @@ export function NotificationsPanel({
   return (
     <section
       aria-label="Configuración de alertas del Service Worker"
-      className="rounded-2xl border border-line bg-surface p-5 sm:p-6"
+      className="rounded-[1.8rem] border border-line bg-surface p-5 shadow-[0_10px_30px_rgba(40,36,31,0.045)] sm:p-6"
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-text">Alertas nativas del sistema</h2>
+          <h2 className="text-base font-extrabold text-text">Alertas del presupuesto</h2>
           <p className="mt-0.5 text-[13px] text-muted">
             El Service Worker emite avisos nativos sin duplicados cuando tus gastos cruzan 80% y 100%.
           </p>
@@ -49,7 +49,7 @@ export function NotificationsPanel({
         <span
           aria-hidden="true"
           className={[
-            "flex size-10 shrink-0 items-center justify-center rounded-xl",
+            "flex size-11 shrink-0 items-center justify-center rounded-2xl",
             isActive
               ? "bg-emerald-soft text-emerald-ink"
               : isDenied || isUnsupported
@@ -67,7 +67,7 @@ export function NotificationsPanel({
         </span>
       </div>
 
-      <dl className="mt-4 space-y-2 rounded-xl bg-panel p-3.5 text-[13px]">
+      <dl className="mt-4 space-y-2 rounded-2xl bg-canvas p-4 text-[13px]">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <dt className="font-semibold text-muted">Estado actual</dt>
           <dd className="font-semibold text-text">{statusText}</dd>
@@ -85,7 +85,7 @@ export function NotificationsPanel({
           type="button"
           onClick={onToggleAlerts}
           className={[
-            "motion-press inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 py-2 text-[13px] font-semibold",
+            "motion-press inline-flex min-h-11 items-center gap-1.5 rounded-full px-5 py-2 text-[13px] font-bold",
             isActive
               ? "border border-line-strong bg-surface text-text hover:bg-panel"
               : "bg-btn-emerald text-btn-emerald-fg hover:bg-btn-emerald-hover",
@@ -100,7 +100,7 @@ export function NotificationsPanel({
             type="button"
             onClick={onSendTestAlert}
             data-testid="test-sw-alert-button"
-            className="motion-press inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-4 py-2 text-[13px] font-semibold text-text hover:bg-panel"
+            className="motion-press inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong bg-canvas px-5 py-2 text-[13px] font-bold text-text hover:bg-panel"
           >
             <Send className="size-4 shrink-0 text-emerald-ink" strokeWidth={2} aria-hidden="true" />
             <span>Probar notificación SW</span>

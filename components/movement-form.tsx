@@ -105,17 +105,17 @@ export function MovementForm({
   return (
     <section
       aria-label={isEditing ? "Editar movimiento" : "Registrar movimiento"}
-      className="rounded-[1.5rem] border border-line bg-surface p-5 shadow-[0_12px_40px_rgba(23,34,56,0.06)] sm:p-6"
+      className="rounded-[1.8rem] border border-line bg-surface p-5 shadow-[0_12px_36px_rgba(40,36,31,0.06)] sm:p-7"
     >
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-bold text-text">
+        <h2 className="text-base font-extrabold text-text">
           {isEditing ? "Editar movimiento" : "Registrar movimiento"}
         </h2>
         {isEditing ? (
           <button
             type="button"
             onClick={onCancelEdit}
-            className="motion-press inline-flex min-h-11 items-center gap-1 rounded-xl border border-line-strong px-3 py-1.5 text-[13px] font-semibold text-muted hover:bg-panel hover:text-text"
+            className="motion-press inline-flex min-h-11 items-center gap-1 rounded-full border border-line-strong px-4 py-1.5 text-[13px] font-bold text-muted hover:bg-panel hover:text-text"
           >
             <X className="size-4" strokeWidth={2} aria-hidden="true" />
             <span>Cancelar edición</span>
@@ -130,9 +130,9 @@ export function MovementForm({
             onClick={() => handleTypeChange("expense")}
             aria-pressed={type === "expense"}
             className={[
-              "motion-press min-h-11 rounded-xl border px-4 py-2.5 text-sm font-semibold",
+              "motion-press min-h-12 rounded-2xl border px-4 py-2.5 text-sm font-bold",
               type === "expense"
-                ? "border-amber bg-amber-soft text-amber-ink"
+                ? "border-btn-amber bg-btn-amber text-btn-amber-fg shadow-sm"
                 : "border-line-strong bg-surface text-muted hover:bg-panel hover:text-text",
             ].join(" ")}
           >
@@ -143,9 +143,9 @@ export function MovementForm({
             onClick={() => handleTypeChange("income")}
             aria-pressed={type === "income"}
             className={[
-              "motion-press min-h-11 rounded-xl border px-4 py-2.5 text-sm font-semibold",
+              "motion-press min-h-12 rounded-2xl border px-4 py-2.5 text-sm font-bold",
               type === "income"
-                ? "border-emerald bg-emerald-soft text-emerald-ink"
+                ? "border-emerald bg-emerald-soft text-emerald-ink shadow-sm"
                 : "border-line-strong bg-surface text-muted hover:bg-panel hover:text-text",
             ].join(" ")}
           >
@@ -177,7 +177,7 @@ export function MovementForm({
               }
               aria-invalid={errors.concept ? "true" : undefined}
               aria-describedby={errors.concept ? "movement-concept-error" : undefined}
-              className="mt-1.5 min-h-12 w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-base text-text placeholder:text-muted"
+              className="mt-1.5 min-h-12 w-full rounded-2xl border border-line-strong bg-canvas px-4 py-2.5 text-base text-text placeholder:text-muted"
             />
             {errors.concept ? (
               <p id="movement-concept-error" className="mt-1 text-[13px] font-medium text-danger">
@@ -194,7 +194,7 @@ export function MovementForm({
                     setConcept(chip);
                     if (errors.concept) setErrors((prev) => ({ ...prev, concept: undefined }));
                   }}
-                  className="motion-press inline-flex min-h-11 items-center rounded-xl border border-line bg-panel/70 px-3 py-1.5 text-[13px] font-medium text-muted hover:bg-panel hover:text-text"
+                  className="motion-press inline-flex min-h-10 items-center rounded-full border border-line bg-panel/70 px-4 py-1.5 text-[12px] font-semibold text-muted hover:bg-panel hover:text-text"
                 >
                   {chip}
                 </button>
@@ -218,7 +218,7 @@ export function MovementForm({
               placeholder="0.00"
               aria-invalid={errors.amount ? "true" : undefined}
               aria-describedby={errors.amount ? "movement-amount-error" : undefined}
-              className="mt-1.5 min-h-12 w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-base font-medium text-text tabular-nums placeholder:text-muted"
+              className="mt-1.5 min-h-14 w-full rounded-2xl border border-line-strong bg-canvas px-4 py-2.5 font-serif text-2xl font-semibold text-text tabular-nums placeholder:text-muted"
             />
             {errors.amount ? (
               <p id="movement-amount-error" className="mt-1 text-[13px] font-medium text-danger">
@@ -231,7 +231,7 @@ export function MovementForm({
                   key={preset}
                   type="button"
                   onClick={() => handleAmountChange(String(preset))}
-                  className="motion-press inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl border border-line-strong bg-panel/70 px-2 py-1.5 text-[13px] font-semibold text-text tabular-nums hover:bg-panel"
+                  className="motion-press inline-flex min-h-10 min-w-11 items-center justify-center rounded-full border border-line-strong bg-panel/70 px-3 py-1.5 text-[13px] font-bold text-text tabular-nums hover:bg-panel"
                 >
                   ${preset}
                 </button>
@@ -250,7 +250,7 @@ export function MovementForm({
               id="movement-category"
               value={category}
               onChange={(e) => setCategory(e.target.value as CategoryId)}
-              className="mt-1.5 min-h-12 w-full rounded-xl border border-line-strong bg-surface px-3.5 py-2.5 text-base text-text"
+              className="mt-1.5 min-h-12 w-full rounded-2xl border border-line-strong bg-canvas px-4 py-2.5 text-base text-text"
             >
               {categories.map((item) => (
                 <option key={item.id} value={item.id}>
@@ -267,7 +267,7 @@ export function MovementForm({
         <button
           type="submit"
           className={[
-            "motion-press inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold",
+            "motion-press inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-bold shadow-sm",
             type === "income"
               ? "bg-btn-emerald text-btn-emerald-fg hover:bg-btn-emerald-hover"
               : "bg-btn-amber text-btn-amber-fg hover:bg-btn-amber-hover",

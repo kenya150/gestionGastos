@@ -75,11 +75,11 @@ export function BudgetCard({
   return (
     <section
       aria-label="Presupuesto límite"
-      className="rounded-[1.5rem] border border-line bg-surface p-5 sm:p-6"
+      className="rounded-[1.8rem] border border-line bg-surface p-5 shadow-[0_10px_30px_rgba(40,36,31,0.045)] sm:p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-bold text-text">Presupuesto límite</h2>
+          <h2 className="text-base font-extrabold text-text">Presupuesto mensual</h2>
           <p className="mt-0.5 text-[13px] text-muted tabular-nums">
             Límite configurado:{" "}
             <strong className="font-semibold text-text">
@@ -96,7 +96,7 @@ export function BudgetCard({
           <button
             type="button"
             onClick={openEditor}
-            className="motion-press inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-3.5 py-2 text-[13px] font-semibold text-text hover:bg-panel"
+            className="motion-press inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-strong bg-canvas px-4 py-2 text-[13px] font-bold text-text hover:bg-panel"
           >
             <Pencil className="size-3.5" strokeWidth={2} aria-hidden="true" />
             <span>Editar límite</span>
@@ -158,7 +158,7 @@ export function BudgetCard({
         <div className="flex items-center justify-between gap-2 text-[13px]">
           <span
             className={[
-              "inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 font-semibold transition-colors duration-200",
+              "inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-bold transition-colors duration-200",
               statusBadgeClass,
             ].join(" ")}
           >
@@ -182,7 +182,7 @@ export function BudgetCard({
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(summary.progressWidthPercent)}
-          className="relative h-3 w-full overflow-hidden rounded-full bg-panel"
+          className="relative h-3.5 w-full overflow-hidden rounded-full bg-panel"
         >
           <div
             className={`motion-bar h-full w-full rounded-full ${barClass}`}
@@ -215,7 +215,7 @@ export function BudgetCard({
                   onClick={() => onUpdateBudget(preset.cents)}
                   aria-pressed={isCurrent}
                   className={[
-                    "motion-press inline-flex min-h-11 items-center rounded-xl border px-3.5 py-2 text-[13px] font-semibold tabular-nums",
+                    "motion-press inline-flex min-h-11 items-center rounded-full border px-4 py-2 text-[13px] font-bold tabular-nums",
                     isCurrent
                       ? "border-emerald bg-emerald-soft text-emerald-ink"
                       : "border-line-strong bg-surface text-text hover:bg-panel",

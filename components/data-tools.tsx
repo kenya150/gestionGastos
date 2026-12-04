@@ -33,10 +33,10 @@ export function DataTools({
   return (
     <section
       aria-label="Respaldo y datos locales"
-      className="rounded-2xl border border-line bg-surface p-5 sm:p-6"
+      className="rounded-[1.8rem] border border-line bg-surface p-5 shadow-[0_10px_30px_rgba(40,36,31,0.045)] sm:p-6"
     >
       <div>
-        <h2 className="text-lg font-bold text-text">Respaldo y administración de datos</h2>
+        <h2 className="text-base font-extrabold text-text">Tus datos, bajo tu control</h2>
         <p className="mt-0.5 text-[13px] text-muted">
           Exporta tu historial a Excel (CSV), genera respaldos JSON o administra tu almacenamiento local sin conexión.
         </p>
@@ -48,7 +48,7 @@ export function DataTools({
           disabled={!hasMovements}
           onClick={onExportCsv}
           data-testid="export-csv-button"
-          className="motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface px-4 py-2 text-[13px] font-semibold text-text hover:bg-panel disabled:cursor-not-allowed disabled:opacity-45"
+          className="motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-line-strong bg-canvas px-4 py-2 text-[13px] font-bold text-text hover:bg-panel disabled:cursor-not-allowed disabled:opacity-45"
         >
           <FileSpreadsheet className="size-4 shrink-0 text-emerald-ink" strokeWidth={2} aria-hidden="true" />
           <span>Exportar CSV (Excel)</span>
@@ -58,7 +58,7 @@ export function DataTools({
           type="button"
           onClick={onExportJson}
           data-testid="export-json-button"
-          className="motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface px-4 py-2 text-[13px] font-semibold text-text hover:bg-panel"
+          className="motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-line-strong bg-canvas px-4 py-2 text-[13px] font-bold text-text hover:bg-panel"
         >
           <Download className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
           <span>Respaldar JSON</span>
@@ -76,7 +76,7 @@ export function DataTools({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           data-testid="import-json-button"
-          className="motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-line-strong bg-surface px-4 py-2 text-[13px] font-semibold text-text hover:bg-panel sm:col-span-2"
+          className="motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-2xl border border-line-strong bg-canvas px-4 py-2 text-[13px] font-bold text-text hover:bg-panel sm:col-span-2"
         >
           <Upload className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
           <span>Importar respaldo JSON</span>
@@ -91,7 +91,7 @@ export function DataTools({
             disabled={!hasMovements}
             onClick={onRequestClearMovements}
             data-testid="clear-movements-button"
-            className="motion-press inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-danger/30 bg-danger-soft px-3.5 py-2 text-[13px] font-semibold text-danger-ink hover:bg-danger/15 disabled:cursor-not-allowed disabled:opacity-45"
+            className="motion-press inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl border border-danger/30 bg-danger-soft px-3.5 py-2 text-[13px] font-bold text-danger-ink hover:bg-danger/15 disabled:cursor-not-allowed disabled:opacity-45"
           >
             <RotateCcw className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>Vaciar historial</span>
@@ -101,7 +101,7 @@ export function DataTools({
             type="button"
             onClick={onRequestResetApp}
             data-testid="reset-app-button"
-            className="motion-press inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl border border-danger/30 bg-surface px-3.5 py-2 text-[13px] font-semibold text-danger-ink hover:bg-danger-soft"
+            className="motion-press inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-2xl border border-danger/30 bg-canvas px-3.5 py-2 text-[13px] font-bold text-danger-ink hover:bg-danger-soft"
           >
             <Trash2 className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
             <span>Restablecer todo</span>

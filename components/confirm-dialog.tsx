@@ -68,13 +68,13 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="motion-panel-in relative z-10 w-full max-w-md rounded-2xl border border-line-strong bg-surface p-5 sm:p-6"
+        className="motion-panel-in relative z-10 w-full max-w-md rounded-[1.8rem] border border-line-strong bg-surface p-5 shadow-[0_24px_70px_rgba(40,36,31,0.2)] sm:p-6"
       >
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-start gap-3">
             <span
               aria-hidden="true"
-              className={`flex size-10 shrink-0 items-center justify-center rounded-xl ${iconStyle}`}
+              className={`flex size-11 shrink-0 items-center justify-center rounded-2xl ${iconStyle}`}
             >
               <AlertTriangle className="size-5" strokeWidth={2} />
             </span>
@@ -96,7 +96,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onCancel}
             aria-label="Cerrar confirmación"
-            className="motion-press inline-flex size-11 -mr-2 -mt-2 shrink-0 items-center justify-center rounded-xl text-muted hover:bg-panel hover:text-text"
+            className="motion-press inline-flex size-11 -mr-2 -mt-2 shrink-0 items-center justify-center rounded-full text-muted hover:bg-panel hover:text-text"
           >
             <X className="size-4" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -107,7 +107,7 @@ export function ConfirmDialog({
             ref={cancelButtonRef}
             type="button"
             onClick={onCancel}
-            className="motion-press inline-flex min-h-11 items-center justify-center rounded-xl border border-line-strong bg-surface px-4 py-2 text-sm font-semibold text-text hover:bg-panel"
+            className="motion-press inline-flex min-h-11 items-center justify-center rounded-full border border-line-strong bg-canvas px-5 py-2 text-sm font-bold text-text hover:bg-panel"
           >
             {cancelLabel}
           </button>
@@ -115,7 +115,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             data-testid="confirm-dialog-accept"
-            className={`motion-press inline-flex min-h-11 items-center justify-center rounded-xl px-4 py-2 text-sm font-semibold ${confirmStyle}`}
+            className={`motion-press inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2 text-sm font-bold shadow-sm ${confirmStyle}`}
           >
             {confirmLabel}
           </button>

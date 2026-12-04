@@ -1,70 +1,70 @@
 @import "tailwindcss";
 
 :root {
-  --surface-canvas: #f4f7fb;
-  --surface-card: #ffffff;
-  --surface-panel: #eaf0f6;
-  --border-line: #d9e2eb;
-  --border-line-strong: #bac9d7;
-  --ink-primary: #102a43;
-  --ink-muted: #62748a;
+  --surface-canvas: #f5f0e7;
+  --surface-card: #fffdf8;
+  --surface-panel: #eee7dc;
+  --border-line: #e2d8ca;
+  --border-line-strong: #cbbba8;
+  --ink-primary: #28241f;
+  --ink-muted: #766e62;
 
-  --accent-emerald: #2878c7;
-  --accent-emerald-hover: #1d649e;
-  --accent-emerald-soft: #dceefa;
-  --accent-emerald-ink: #155a96;
+  --accent-emerald: #63816a;
+  --accent-emerald-hover: #4b6952;
+  --accent-emerald-soft: #e7eee5;
+  --accent-emerald-ink: #3d5b44;
 
-  --btn-emerald-bg: #2878c7;
-  --btn-emerald-hover: #1d649e;
-  --btn-emerald-fg: #ffffff;
+  --btn-emerald-bg: #bd4f3d;
+  --btn-emerald-hover: #a43d31;
+  --btn-emerald-fg: #fffaf3;
 
-  --accent-amber: #e06c58;
-  --accent-amber-soft: #fde8e2;
-  --accent-amber-ink: #9e4638;
+  --accent-amber: #c78d3d;
+  --accent-amber-soft: #f6ead4;
+  --accent-amber-ink: #805a25;
 
-  --btn-amber-bg: #c95f4c;
-  --btn-amber-hover: #a84b3b;
-  --btn-amber-fg: #ffffff;
+  --btn-amber-bg: #ad5c32;
+  --btn-amber-hover: #924b29;
+  --btn-amber-fg: #fffaf3;
 
-  --accent-danger: #bd3f5a;
-  --accent-danger-hover: #9e3048;
-  --accent-danger-soft: #fae2e7;
-  --accent-danger-ink: #8f3047;
+  --accent-danger: #b7473f;
+  --accent-danger-hover: #963a34;
+  --accent-danger-soft: #f5e3df;
+  --accent-danger-ink: #87362f;
 
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --surface-canvas: #102033;
-    --surface-card: #172a43;
-    --surface-panel: #203954;
-    --border-line: #304862;
-    --border-line-strong: #496681;
-    --ink-primary: #f4f7fb;
-    --ink-muted: #b1c0cd;
+    --surface-canvas: #211f1b;
+    --surface-card: #2b2822;
+    --surface-panel: #373229;
+    --border-line: #494237;
+    --border-line-strong: #655b4d;
+    --ink-primary: #f5eee3;
+    --ink-muted: #b9ad9b;
 
-    --accent-emerald: #73b9ec;
-    --accent-emerald-hover: #96cafa;
-    --accent-emerald-soft: #183d57;
-    --accent-emerald-ink: #bce1fb;
+    --accent-emerald: #9ab39a;
+    --accent-emerald-hover: #b4c9b2;
+    --accent-emerald-soft: #334236;
+    --accent-emerald-ink: #c3d6c1;
 
-    --btn-emerald-bg: #73b9ec;
-    --btn-emerald-hover: #96cafa;
-    --btn-emerald-fg: #102033;
+    --btn-emerald-bg: #e17863;
+    --btn-emerald-hover: #ed9079;
+    --btn-emerald-fg: #211f1b;
 
-    --accent-amber: #f19a87;
-    --accent-amber-soft: #50332d;
-    --accent-amber-ink: #ffd1c7;
+    --accent-amber: #e2b36b;
+    --accent-amber-soft: #493a26;
+    --accent-amber-ink: #f0d19e;
 
-    --btn-amber-bg: #f19a87;
-    --btn-amber-hover: #f7b4a5;
-    --btn-amber-fg: #102033;
+    --btn-amber-bg: #d99a61;
+    --btn-amber-hover: #e7ad76;
+    --btn-amber-fg: #211f1b;
 
-    --accent-danger: #ee7f99;
-    --accent-danger-hover: #f59aac;
-    --accent-danger-soft: #502937;
-    --accent-danger-ink: #ffc2cf;
+    --accent-danger: #e08073;
+    --accent-danger-hover: #ee9a8f;
+    --accent-danger-soft: #482e2a;
+    --accent-danger-ink: #f0b5aa;
   }
 }
 
@@ -107,11 +107,17 @@
     background-color: var(--surface-canvas);
     color: var(--ink-primary);
     scrollbar-color: var(--border-line-strong) var(--surface-canvas);
+    scroll-behavior: smooth;
   }
 
   body {
     min-height: 100dvh;
     background-color: var(--surface-canvas);
+    background-image: radial-gradient(
+      color-mix(in srgb, var(--ink-muted) 9%, transparent) 0.65px,
+      transparent 0.65px
+    );
+    background-size: 17px 17px;
     color: var(--ink-primary);
     font-family: var(--font-sans);
     font-size: 16px;
@@ -127,13 +133,19 @@
     letter-spacing: -0.02em;
   }
 
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 500;
+    letter-spacing: -0.045em;
+  }
+
   ::selection {
     background-color: var(--accent-emerald-soft);
     color: var(--accent-emerald-ink);
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent-emerald);
+    outline: 2px solid var(--btn-emerald-bg);
     outline-offset: 2px;
   }
 

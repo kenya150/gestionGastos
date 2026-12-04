@@ -34,7 +34,7 @@ export function ConnectionBadge({ fullWidth = false }: ConnectionBadgeProps = {}
       data-testid="connection-status"
       data-online={isOnline ? "true" : "false"}
       className={[
-        "inline-flex min-h-11 items-center gap-1.5 rounded-xl border px-2.5 py-2 text-[13px] font-semibold transition-colors duration-150 sm:px-3",
+        "inline-flex min-h-10 items-center gap-1.5 rounded-full border px-3 py-2 text-[12px] font-bold transition-colors duration-150 sm:min-h-11 sm:px-3.5",
         fullWidth ? "w-full justify-start" : "",
         isOnline
           ? "border-emerald/25 bg-emerald-soft text-emerald-ink"

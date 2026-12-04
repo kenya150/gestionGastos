@@ -8,6 +8,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { Header } from "@/components/header";
+import { formatCurrency } from "@/lib/format";
 import type { AppSection, FinanceSummary } from "@/lib/types";
 
 interface NavItem {
@@ -82,15 +83,15 @@ export function AppShell({
   children,
 }: AppShellProps) {
   return (
-    <div className="flex min-h-dvh flex-col bg-canvas">
+    <div className="flex min-h-dvh flex-col">
       <Header wide actions={headerActions} />
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-4 sm:px-6 lg:px-8">
-        <nav
-          aria-label="Menú de secciones"
-          className="hidden h-16 items-end border-b border-line lg:flex"
-        >
-          <div className="flex h-full items-center gap-1">
+      <div className="mx-auto grid w-full max-w-[90rem] flex-1 grid-cols-1 gap-5 px-4 sm:px-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-9 lg:px-8">
+        <aside className="sticky top-[5.75rem] hidden h-[calc(100dvh-6.5rem)] flex-col py-7 lg:flex">
+          <p className="mb-3 px-3 text-[10px] font-extrabold uppercase tracking-[0.2em] text-muted">
+            Tu espacio
+          </p>
+          <nav aria-label="Menú de secciones" className="flex flex-col gap-1.5">
             {NAV_ITEMS.map((item) => {
               const active = activeSection === item.id;
               return (
@@ -101,46 +102,71 @@ export function AppShell({
                   data-testid={`nav-desktop-${item.id}`}
                   aria-current={active ? "page" : undefined}
                   className={[
-                    "motion-press relative flex h-16 items-center gap-2 px-4 text-sm font-semibold",
+                    "motion-press group flex min-h-[3.6rem] items-center gap-3 rounded-2xl px-3.5 text-left text-sm font-semibold transition-colors",
                     active
-                      ? "text-emerald-ink"
-                      : "text-muted hover:text-text",
+                      ? "bg-text text-surface shadow-sm"
+                      : "text-muted hover:bg-surface hover:text-text",
                   ].join(" ")}
                 >
-                  <SectionIcon id={item.id} />
-                  <span>
-                    {item.id === "registrar" && isEditingMovement
-                      ? "Editando"
-                      : item.label}
+                  <span className={[
+                    "flex size-9 shrink-0 items-center justify-center rounded-xl",
+                    active ? "bg-btn-emerald text-btn-emerald-fg" : "bg-panel text-muted group-hover:text-text",
+                  ].join(" ")}>
+                    <SectionIcon id={item.id} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate">
+                      {item.id === "registrar" && isEditingMovement
+                        ? "Editando"
+                        : item.label}
+                    </span>
+                    <span className={active ? "mt-0.5 block text-[11px] font-medium text-surface/65" : "mt-0.5 block text-[11px] font-medium text-muted"}>
+                      {item.description}
+                    </span>
                   </span>
                   {item.id === "movimientos" ? (
-                    <span className="rounded-md bg-panel px-1.5 py-0.5 text-xs tabular-nums">
+                    <span className={active ? "rounded-lg bg-surface/15 px-2 py-1 text-xs tabular-nums" : "rounded-lg bg-panel px-2 py-1 text-xs tabular-nums"}>
                       {movementCount}
                     </span>
-                  ) : null}
-                  {active ? (
-                    <span className="absolute inset-x-3 bottom-0 h-0.5 rounded-full bg-emerald" />
                   ) : null}
                 </button>
               );
             })}
+          </nav>
+
+          <div className="mt-auto rounded-[1.65rem] bg-[#2b2822] p-4 text-[#fffaf3] shadow-[0_16px_38px_rgba(40,36,31,0.12)]">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">
+              Saldo disponible
+            </p>
+            <p className="mt-2 break-all text-2xl font-semibold tracking-tight tabular-nums">
+              {formatCurrency(summary.availableBalanceCents)}
+            </p>
+            <div className="mt-4 flex items-center justify-between border-t border-white/15 pt-3 text-xs">
+              <span className="text-white/60">Presupuesto</span>
+              <span className="font-semibold tabular-nums">
+                {formatCurrency(summary.budgetLimitCents)}
+              </span>
+            </div>
+            <div className="mt-3 flex items-center gap-2 text-[11px] font-semibold text-white/65">
+              <span className="size-2 rounded-full bg-[#d5a45f]" />
+              Datos guardados en este dispositivo
+            </div>
           </div>
-        </nav>
+        </aside>
 
         <main
           id="contenido-principal"
-          className="min-w-0 flex-1 py-5 pb-24 lg:py-7 lg:pb-12"
+          className="min-w-0 py-6 pb-28 lg:py-9 lg:pb-12"
         >
           {children}
         </main>
       </div>
 
-      {/* Barra inferior fija en móvil/tablet */}
-      <nav
-        aria-label="Navegación móvil"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-surface/95 px-2 py-1.5 backdrop-blur-xs lg:hidden pb-[max(0.375rem,env(safe-area-inset-bottom))]"
-      >
-        <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
+      <div className="fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
+        <nav
+          aria-label="Navegación móvil"
+          className="mx-auto grid max-w-md grid-cols-4 gap-1 rounded-[1.5rem] border border-white/10 bg-[#2b2822] p-1.5 text-[#fffaf3] shadow-[0_15px_40px_rgba(40,36,31,0.26)]"
+        >
           {NAV_ITEMS.map((item) => {
             const active = activeSection === item.id;
             return (
@@ -152,10 +178,10 @@ export function AppShell({
                 aria-label={item.ariaLabel}
                 aria-current={active ? "page" : undefined}
                 className={[
-                  "motion-press flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-1 text-[13px] font-semibold",
+                  "motion-press flex min-h-12 min-w-0 flex-col items-center justify-center gap-1 rounded-[1.1rem] px-0.5 py-1 text-[11px] font-semibold",
                   active
-                    ? "bg-emerald-soft text-emerald-ink"
-                    : "text-muted hover:bg-panel hover:text-text",
+                    ? "bg-btn-emerald text-btn-emerald-fg"
+                    : "text-white/65 hover:bg-white/10 hover:text-white",
                 ].join(" ")}
               >
                 <SectionIcon id={item.id} />
@@ -167,8 +193,8 @@ export function AppShell({
               </button>
             );
           })}
-        </div>
-      </nav>
+        </nav>
+      </div>
     </div>
   );
 }

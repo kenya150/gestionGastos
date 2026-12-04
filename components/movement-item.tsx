@@ -26,16 +26,18 @@ export function MovementItem({
   return (
     <li
       className={[
-        "motion-glyph-parent flex flex-col gap-3 px-4 py-3.5 transition-colors duration-150 sm:flex-row sm:items-center sm:justify-between sm:px-5",
+        "motion-glyph-parent flex flex-col gap-3 rounded-2xl border px-4 py-3.5 transition-colors duration-150 sm:flex-row sm:items-center sm:justify-between sm:px-5",
         isRecent ? "motion-item-in" : "",
-        isEditing ? "bg-emerald-soft/45" : "hover:bg-panel/50",
+        isEditing
+          ? "border-emerald/50 bg-emerald-soft/65"
+          : "border-line bg-surface shadow-[0_6px_18px_rgba(40,36,31,0.035)] hover:border-line-strong hover:bg-surface",
       ].join(" ")}
     >
       <div className="flex min-w-0 items-start gap-3 sm:items-center">
         <span
           aria-hidden="true"
           className={[
-            "motion-glyph-child mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-xl sm:mt-0",
+            "motion-glyph-child mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-2xl sm:mt-0",
             isIncome
               ? "bg-emerald-soft text-emerald-ink"
               : "bg-amber-soft text-amber-ink",
@@ -63,7 +65,7 @@ export function MovementItem({
       <div className="flex items-center justify-between gap-3 sm:justify-end">
         <span
           className={[
-            "text-base font-bold tabular-nums",
+            "font-serif text-lg font-semibold tabular-nums",
             isIncome ? "text-emerald-ink" : "text-danger-ink",
           ].join(" ")}
         >
@@ -76,7 +78,7 @@ export function MovementItem({
             type="button"
             onClick={() => onEdit(movement)}
             aria-label={`Editar ${movement.concept}`}
-            className="motion-press inline-flex size-11 items-center justify-center rounded-xl text-muted hover:bg-panel hover:text-text"
+            className="motion-press inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-panel hover:text-text"
           >
             <Pencil className="size-4" strokeWidth={2} aria-hidden="true" />
           </button>
@@ -85,7 +87,7 @@ export function MovementItem({
             type="button"
             onClick={() => onDelete(movement.id)}
             aria-label={`Eliminar ${movement.concept}`}
-            className="motion-press inline-flex size-11 items-center justify-center rounded-xl text-muted hover:bg-danger-soft hover:text-danger-ink"
+            className="motion-press inline-flex size-11 items-center justify-center rounded-full text-muted hover:bg-danger-soft hover:text-danger-ink"
           >
             <Trash2 className="size-4" strokeWidth={2} aria-hidden="true" />
           </button>

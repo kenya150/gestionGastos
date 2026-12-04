@@ -741,17 +741,17 @@ export function ExpenseTrackerApp() {
       }
     >
       {activeSection === "resumen" ? (
-        <div className="space-y-5">
+        <div className="space-y-7 lg:space-y-8">
           <div className="relative flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="mb-1 text-[11px] font-bold uppercase tracking-[0.18em] text-emerald-ink">
-                Mi cartera
+              <p className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-ink">
+                Tu espacio financiero
               </p>
-              <h1 className="text-2xl font-bold tracking-tight text-text">
+              <h1 className="text-3xl leading-tight text-text sm:text-4xl">
                 Resumen financiero
               </h1>
-              <p className="text-sm text-muted">
-                Gestión de Gastos · Cartera personal offline
+              <p className="mt-1 max-w-xl text-sm text-muted">
+                Una vista sencilla de tu dinero, tus hábitos y lo que viene después.
               </p>
             </div>
 
@@ -764,9 +764,9 @@ export function ExpenseTrackerApp() {
                 type="button"
                 onClick={() => navigateToSection("registrar")}
                 data-testid="quick-new-movement-button"
-                className="motion-press inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-btn-emerald px-4 py-2 text-[13px] font-semibold text-btn-emerald-fg hover:bg-btn-emerald-hover"
+                className="motion-press inline-flex min-h-12 items-center gap-2 rounded-full bg-btn-emerald px-5 py-2.5 text-sm font-bold text-btn-emerald-fg shadow-[0_8px_20px_rgba(189,79,61,0.2)] hover:bg-btn-emerald-hover"
               >
-                <Plus className="size-4" strokeWidth={2.2} aria-hidden="true" />
+                <Plus className="size-4" strokeWidth={2.4} aria-hidden="true" />
                 <span>Nuevo movimiento</span>
               </button>
             </div>
@@ -780,8 +780,8 @@ export function ExpenseTrackerApp() {
             ) : null}
           </div>
 
-          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12 xl:items-start">
-            <div className="space-y-5 xl:col-span-8">
+          <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 xl:items-start">
+            <div className="space-y-6 xl:col-span-8">
               <SummaryMetrics summary={summary} />
               <BudgetCard summary={summary} onUpdateBudget={handleUpdateBudget} />
               <SummaryInsights
@@ -793,7 +793,7 @@ export function ExpenseTrackerApp() {
               />
             </div>
 
-            <div className="space-y-5 xl:col-span-4">
+            <div className="space-y-6 xl:col-span-4">
               <CategoryBreakdown
                 items={categoryBreakdown}
                 activeCategory={filterCategory}
@@ -801,7 +801,7 @@ export function ExpenseTrackerApp() {
               />
 
               {categoryBreakdown.length === 0 ? (
-                <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+                <section className="rounded-[1.65rem] border border-line bg-surface p-5 shadow-sm sm:p-6">
                   <h2 className="text-base font-bold text-text">Gastos por categoría</h2>
                   <p className="mt-1.5 text-sm text-muted">
                     Aquí verás cómo se distribuyen tus egresos por categoría en cuanto registres tu primer gasto.
@@ -814,28 +814,31 @@ export function ExpenseTrackerApp() {
       ) : null}
 
       {activeSection === "registrar" ? (
-        <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-7">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-text">
-                {editingMovement ? "Editar movimiento" : "Registrar movimiento"}
+              <p className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-ink">
+                Captura rápida
+              </p>
+              <h1 className="text-3xl leading-tight text-text sm:text-4xl">
+                {editingMovement ? "Ajustar movimiento" : "Nuevo movimiento"}
               </h1>
-              <p className="text-sm text-muted">
-                Captura ingresos o gastos al instante; todo se guarda en este dispositivo sin conexión.
+              <p className="mt-1 max-w-xl text-sm text-muted">
+                Cada ingreso y gasto queda guardado en este dispositivo, incluso sin conexión.
               </p>
             </div>
 
             <button
               type="button"
               onClick={() => navigateToSection("resumen")}
-              className="motion-press inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-3.5 py-2 text-[13px] font-semibold text-text hover:bg-panel"
+              className="motion-press inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-surface px-4 py-2 text-[13px] font-bold text-text shadow-sm hover:bg-panel"
             >
               <ArrowLeft className="size-4" strokeWidth={2} aria-hidden="true" />
               <span>Volver al resumen</span>
             </button>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <MovementForm
                 key={editingMovement?.id ?? "new"}
@@ -863,21 +866,24 @@ export function ExpenseTrackerApp() {
       ) : null}
 
       {activeSection === "movimientos" ? (
-        <div className="space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-7">
+          <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h1 className="text-2xl font-bold tracking-tight text-text">
-                Historial de movimientos
+              <p className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-ink">
+                Tu actividad
+              </p>
+              <h1 className="text-3xl leading-tight text-text sm:text-4xl">
+                Movimientos
               </h1>
-              <p className="text-sm text-muted">
-                Busca, filtra por tipo o categoría y edita o elimina registros con deshacer en 3 segundos.
+              <p className="mt-1 max-w-xl text-sm text-muted">
+                Revisa cada entrada y salida, encuentra un detalle o corrige un registro.
               </p>
             </div>
 
             <button
               type="button"
               onClick={() => navigateToSection("registrar")}
-              className="motion-press inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-btn-emerald px-4 py-2 text-[13px] font-semibold text-btn-emerald-fg hover:bg-btn-emerald-hover"
+              className="motion-press inline-flex min-h-12 items-center gap-2 rounded-full bg-btn-emerald px-5 py-2.5 text-sm font-bold text-btn-emerald-fg shadow-[0_8px_20px_rgba(189,79,61,0.2)] hover:bg-btn-emerald-hover"
             >
               <Plus className="size-4" strokeWidth={2.2} aria-hidden="true" />
               <span>Nuevo movimiento</span>
@@ -914,18 +920,21 @@ export function ExpenseTrackerApp() {
       ) : null}
 
       {activeSection === "presupuesto" ? (
-        <div className="space-y-5">
-          <div>
-            <h1 className="text-2xl font-bold tracking-tight text-text">
-              Presupuesto, alertas y respaldo
+        <div className="space-y-7">
+        <div>
+          <p className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-ink">
+            Preferencias
+          </p>
+          <h1 className="text-3xl leading-tight text-text sm:text-4xl">
+            Control y respaldo
             </h1>
-            <p className="text-sm text-muted">
-              Ajusta tu límite mensual, gestiona notificaciones del Service Worker y exporta o restaura tus datos locales.
+          <p className="mt-1 max-w-2xl text-sm text-muted">
+            Configura tu límite, administra avisos y conserva una copia de tus datos.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
-            <div className="space-y-5 lg:col-span-6">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          <div className="space-y-6 lg:col-span-6">
               <BudgetCard
                 summary={summary}
                 onUpdateBudget={handleUpdateBudget}
@@ -940,7 +949,7 @@ export function ExpenseTrackerApp() {
               />
             </div>
 
-            <div className="space-y-5 lg:col-span-6">
+            <div className="space-y-6 lg:col-span-6">
               <DataTools
                 hasMovements={state.movements.length > 0}
                 onExportCsv={handleExportCsv}

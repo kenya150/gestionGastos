@@ -60,12 +60,12 @@ export function MovementFilters({
     searchQuery.trim().length > 0;
 
   return (
-    <div className="space-y-3 rounded-[1.5rem] border border-line bg-surface p-4 sm:p-5">
+    <div className="space-y-4 rounded-[1.8rem] border border-line bg-surface p-4 shadow-[0_10px_30px_rgba(40,36,31,0.045)] sm:p-5">
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div
           role="tablist"
           aria-label="Filtrar movimientos por tipo"
-          className="inline-flex w-full justify-between rounded-xl bg-panel p-1 md:w-auto md:justify-start"
+          className="inline-flex w-full justify-between rounded-full bg-panel p-1 md:w-auto md:justify-start"
         >
           {tabs.map((tab) => {
             const active = filterType === tab.id;
@@ -77,14 +77,14 @@ export function MovementFilters({
                 aria-selected={active}
                 onClick={() => onFilterTypeChange(tab.id)}
                 className={[
-                  "motion-press inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-lg px-2 py-2 text-[13px] font-semibold sm:gap-1.5 sm:px-3 md:flex-initial",
+                  "motion-press inline-flex min-h-11 flex-1 items-center justify-center gap-1 rounded-full px-3 py-2 text-[13px] font-bold sm:gap-1.5 sm:px-4 md:flex-initial",
                   active
-                    ? "bg-surface text-text shadow-xs"
+                    ? "bg-text text-surface shadow-sm"
                     : "text-muted hover:text-text",
                 ].join(" ")}
               >
                 <span>{tab.label}</span>
-                <span className="rounded-full bg-panel px-1.5 py-0.5 text-[13px] font-bold text-muted tabular-nums">
+                <span className={active ? "rounded-full bg-surface/15 px-1.5 py-0.5 text-[13px] font-bold text-surface tabular-nums" : "rounded-full bg-surface px-1.5 py-0.5 text-[13px] font-bold text-muted tabular-nums"}>
                   {tab.count}
                 </span>
               </button>
@@ -107,7 +107,7 @@ export function MovementFilters({
             value={searchQuery}
             onChange={(e) => onSearchQueryChange(e.target.value)}
             placeholder="Buscar concepto o categoría…"
-            className="min-h-11 w-full rounded-xl border border-line-strong bg-surface py-2 pl-9 pr-3.5 text-base text-text placeholder:text-muted sm:text-sm"
+            className="min-h-12 w-full rounded-full border border-line-strong bg-canvas py-2 pl-10 pr-4 text-base text-text placeholder:text-muted sm:text-sm"
           />
         </div>
       </div>
@@ -123,7 +123,7 @@ export function MovementFilters({
             onChange={(e) =>
               onFilterCategoryChange(e.target.value as MovementFilterCategory)
             }
-            className="mt-1 min-h-11 w-full rounded-xl border border-line-strong bg-surface px-3 py-2 text-base text-text sm:text-sm"
+            className="mt-1 min-h-11 w-full rounded-xl border border-line-strong bg-canvas px-3.5 py-2 text-base text-text sm:text-sm"
           >
             <option value="all">Todas las categorías</option>
             {availableCategories.map((cat) => (
@@ -142,7 +142,7 @@ export function MovementFilters({
             id="movement-sort-order"
             value={sortOrder}
             onChange={(e) => onSortOrderChange(e.target.value as MovementSortOrder)}
-            className="mt-1 min-h-11 w-full rounded-xl border border-line-strong bg-surface px-3 py-2 text-base text-text sm:text-sm"
+            className="mt-1 min-h-11 w-full rounded-xl border border-line-strong bg-canvas px-3.5 py-2 text-base text-text sm:text-sm"
           >
             <option value="recent">Más recientes primero</option>
             <option value="highest">Mayor monto primero</option>
@@ -171,7 +171,7 @@ export function MovementFilters({
           <button
             type="button"
             onClick={onResetFilters}
-            className="motion-press inline-flex min-h-11 items-center rounded-lg px-2.5 py-1 text-[13px] font-semibold text-emerald-ink hover:bg-emerald-soft"
+            className="motion-press inline-flex min-h-11 items-center rounded-full px-3 py-1 text-[13px] font-bold text-emerald-ink hover:bg-emerald-soft"
           >
             Limpiar filtros
           </button>

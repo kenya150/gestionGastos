@@ -76,7 +76,7 @@ export function NotificationToggle({
       <button
         type="button"
         disabled
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line-strong bg-surface px-3 py-2 text-[13px] font-semibold text-muted"
+        className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line-strong bg-surface px-3 py-2 text-[12px] font-bold text-muted sm:min-h-11"
       >
         <Bell className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
         <span className="hidden sm:inline">Alertas</span>
@@ -110,7 +110,7 @@ export function NotificationToggle({
       aria-pressed={isActive}
       aria-label={label}
       className={[
-        "motion-press inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-xl border px-3 py-2 text-[13px] font-semibold",
+        "motion-press inline-flex min-h-10 min-w-10 items-center gap-1.5 rounded-full border px-3 py-2 text-[12px] font-bold sm:min-h-11 sm:min-w-11 sm:text-[13px]",
         fullWidth ? "w-full justify-start" : "justify-center",
         styleClass,
       ].join(" ")}

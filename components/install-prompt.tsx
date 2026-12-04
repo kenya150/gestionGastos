@@ -8,6 +8,28 @@ type BeforeInstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
 };
 
+type InstallPromptListener = (event: BeforeInstallPromptEvent | null) => void;
+
+const installPromptListeners = new Set<InstallPromptListener>();
+let deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
+
+if (typeof window !== "undefined") {
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event as BeforeInstallPromptEvent;
+    for (const listener of installPromptListeners) {
+      listener(deferredInstallPrompt);
+    }
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredInstallPrompt = null;
+    for (const listener of installPromptListeners) {
+      listener(null);
+    }
+  });
+}
+
 function subscribeDisplayMode(callback: () => void): () => void {
   const mq = window.matchMedia("(display-mode: standalone)");
   mq.addEventListener("change", callback);
@@ -39,6 +61,8 @@ export function InstallPrompt({ fullWidth = false }: InstallPromptProps = {}) {
   const [promptEvent, setPromptEvent] =
     useState<BeforeInstallPromptEvent | null>(null);
   const [showManualGuide, setShowManualGuide] = useState(false);
+  const [isPrompting, setIsPrompting] = useState(false);
+  const [installError, setInstallError] = useState<string | null>(null);
 
   const isClient = useSyncExternalStore(
     subscribeClientMount,
@@ -58,21 +82,25 @@ export function InstallPrompt({ fullWidth = false }: InstallPromptProps = {}) {
     !/crios|fxios|edgios/i.test(window.navigator.userAgent);
 
   useEffect(() => {
-    const onBeforeInstall = (event: Event) => {
-      event.preventDefault();
-      setPromptEvent(event as BeforeInstallPromptEvent);
+    const syncPromptEvent = (event: BeforeInstallPromptEvent | null) => {
+      setPromptEvent(event);
+      if (event) {
+        setInstallError(null);
+      }
     };
 
     const onInstalled = () => {
+      deferredInstallPrompt = null;
       setPromptEvent(null);
       setShowManualGuide(false);
     };
 
-    window.addEventListener("beforeinstallprompt", onBeforeInstall);
+    installPromptListeners.add(syncPromptEvent);
+    syncPromptEvent(deferredInstallPrompt);
     window.addEventListener("appinstalled", onInstalled);
 
     return () => {
-      window.removeEventListener("beforeinstallprompt", onBeforeInstall);
+      installPromptListeners.delete(syncPromptEvent);
       window.removeEventListener("appinstalled", onInstalled);
     };
   }, []);
@@ -94,26 +122,36 @@ export function InstallPrompt({ fullWidth = false }: InstallPromptProps = {}) {
 
   const handleInstallClick = async () => {
     if (promptEvent) {
+      setIsPrompting(true);
+      setInstallError(null);
       try {
         await promptEvent.prompt();
         const choice = await promptEvent.userChoice;
+        deferredInstallPrompt = null;
+        setPromptEvent(null);
         if (choice.outcome === "accepted") {
-          setPromptEvent(null);
           setShowManualGuide(false);
           return;
         }
-        // El evento beforeinstallprompt en Chromium solo puede invocarse una vez;
-        // si se descarta, pasamos al modo guía discreta hasta que el navegador emita otro.
-        setPromptEvent(null);
         setShowManualGuide(true);
       } catch {
+        deferredInstallPrompt = null;
         setPromptEvent(null);
+        setInstallError(
+          "El navegador no pudo abrir la instalación. Comprueba que la app esté actualizada e inténtalo desde el menú del navegador.",
+        );
         setShowManualGuide(true);
+      } finally {
+        for (const listener of installPromptListeners) {
+          listener(deferredInstallPrompt);
+        }
+        setIsPrompting(false);
       }
       return;
     }
 
-    setShowManualGuide((prev) => !prev);
+    setInstallError(null);
+    setShowManualGuide(true);
   };
 
   return (
@@ -121,76 +159,98 @@ export function InstallPrompt({ fullWidth = false }: InstallPromptProps = {}) {
       <button
         type="button"
         onClick={handleInstallClick}
+        disabled={isPrompting}
         data-testid="install-prompt-button"
         aria-label="Instalar aplicación"
-        aria-expanded={hasNativePrompt ? undefined : showManualGuide}
+        aria-expanded={showManualGuide}
         className={[
-          "motion-press inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-xl border px-3 py-2 text-[13px] font-semibold",
+          "motion-press inline-flex min-h-10 min-w-10 items-center gap-1.5 rounded-full border px-3.5 py-2 text-[12px] font-extrabold transition-colors disabled:cursor-wait disabled:opacity-70 sm:min-h-11 sm:px-4 sm:text-[13px]",
           fullWidth ? "w-full justify-start" : "justify-center",
           hasNativePrompt
-            ? "border-btn-emerald bg-btn-emerald text-btn-emerald-fg hover:bg-btn-emerald-hover"
-            : "border-line-strong bg-surface text-muted hover:bg-panel hover:text-text",
+            ? "border-btn-emerald bg-btn-emerald text-btn-emerald-fg shadow-[0_6px_18px_rgba(189,79,61,0.2)] hover:bg-btn-emerald-hover"
+            : "border-line-strong bg-surface text-text hover:bg-panel",
         ].join(" ")}
       >
-        <Download className="size-4 shrink-0" strokeWidth={2} aria-hidden="true" />
-        <span className="hidden sm:inline">
-          {hasNativePrompt ? "Instalar app" : "Cómo instalar"}
-        </span>
+        <Download className="size-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+        <span>{isPrompting ? "Abriendo…" : "Instalar"}</span>
       </button>
 
       {showManualGuide ? (
-        <div
-          role="dialog"
-          aria-label="Instrucciones para instalar Gestión de Gastos"
-          className="motion-curtain-in fixed right-4 top-20 z-50 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-emerald/35 bg-panel p-4 text-sm text-text"
-        >
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="text-sm font-bold text-text">
-              {isIosSafari ? "Instalar en iPhone o iPad" : "Instalar Gestión de Gastos"}
-            </h3>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-text/35 p-4 backdrop-blur-sm">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Instrucciones para instalar Gestión de Gastos"
+            className="motion-curtain-in w-full max-w-md rounded-[1.8rem] border border-line bg-surface p-5 text-sm text-text shadow-[0_24px_70px_rgba(40,36,31,0.24)] sm:p-6"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-amber-ink">
+                  Aplicación web
+                </p>
+                <h3 className="mt-1 text-lg font-extrabold text-text">
+                  {isIosSafari ? "Añadir a tu pantalla de inicio" : "Instalar MisGastos"}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowManualGuide(false)}
+                aria-label="Cerrar instrucciones de instalación"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-muted hover:bg-panel hover:text-text"
+              >
+                <X className="size-4" strokeWidth={2} aria-hidden="true" />
+              </button>
+            </div>
+
+            {installError ? (
+              <p role="alert" className="mt-3 rounded-2xl bg-danger-soft p-3 text-[13px] font-medium leading-relaxed text-danger-ink">
+                {installError}
+              </p>
+            ) : null}
+
+            {isIosSafari ? (
+              <p className="mt-3 text-[13px] leading-relaxed text-muted">
+                En Safari, toca <strong className="text-text">Compartir</strong> y elige{" "}
+                <strong className="text-text">«Agregar a pantalla de inicio»</strong>.
+                Después abre MisGastos desde el nuevo icono.
+              </p>
+            ) : (
+              <div className="mt-3 space-y-3 text-[13px] leading-relaxed text-muted">
+                {hasNativePrompt ? (
+                  <p>
+                    El navegador no terminó la instalación. Puedes volver a intentarlo o
+                    usar el menú del navegador.
+                  </p>
+                ) : (
+                  <p>
+                    Este navegador no ofreció el diálogo automático. La instalación
+                    depende de que el navegador lo permita; no se puede forzar desde una
+                    página web.
+                  </p>
+                )}
+                <div className="rounded-2xl bg-canvas p-3.5">
+                  <p className="font-bold text-text">Chrome o Edge</p>
+                  <p className="mt-1">
+                    Abre el menú <strong className="text-text">⋮</strong> y selecciona{" "}
+                    <strong className="text-text">«Instalar MisGastos»</strong> o{" "}
+                    <strong className="text-text">«Instalar esta página como aplicación»</strong>.
+                  </p>
+                </div>
+                <p>
+                  Si esa opción no aparece, abre la versión publicada por HTTPS y espera
+                  unos segundos para que el navegador revise el manifiesto y el Service Worker.
+                </p>
+              </div>
+            )}
+
             <button
               type="button"
               onClick={() => setShowManualGuide(false)}
-              aria-label="Cerrar instrucciones de instalación"
-              className="inline-flex size-11 -mr-2 -mt-2 items-center justify-center rounded-xl text-muted hover:bg-panel hover:text-text"
+              className="mt-4 inline-flex min-h-11 items-center rounded-full bg-btn-emerald px-5 py-2 text-[13px] font-bold text-btn-emerald-fg hover:bg-btn-emerald-hover"
             >
-              <X className="size-4" strokeWidth={2} aria-hidden="true" />
+              Entendido
             </button>
           </div>
-
-          {isIosSafari ? (
-            <p className="mt-1.5 text-[13px] leading-relaxed text-muted">
-              Toca el botón <strong className="text-text">Compartir</strong> en Safari y
-              elige <strong className="text-text">«Agregar a inicio»</strong> para usarla
-              en pantalla completa y sin conexión.
-            </p>
-          ) : (
-            <div className="mt-1.5 space-y-2 text-[13px] leading-relaxed text-muted">
-              <p>
-                Tu navegador no mostró el diálogo automático en este momento. Puedes
-                instalarla manualmente:
-              </p>
-              <ul className="list-disc space-y-1 pl-4">
-                <li>
-                  <strong className="text-text">Chrome / Edge:</strong> abre el menú del
-                  navegador o el ícono de instalación en la barra de direcciones y elige{" "}
-                  <strong className="text-text">«Instalar aplicación»</strong>.
-                </li>
-                <li>
-                  <strong className="text-text">Safari iOS:</strong> toca{" "}
-                  <strong className="text-text">Compartir → «Agregar a inicio»</strong>.
-                </li>
-              </ul>
-            </div>
-          )}
-
-          <button
-            type="button"
-            onClick={() => setShowManualGuide(false)}
-            className="mt-3 inline-flex min-h-11 items-center rounded-xl bg-emerald-soft px-3.5 py-2 text-[13px] font-semibold text-emerald-ink hover:bg-emerald/15"
-          >
-            Entendido
-          </button>
         </div>
       ) : null}
     </div>

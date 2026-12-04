@@ -19,10 +19,10 @@ export function CategoryBreakdown({
   return (
     <section
       aria-label="Distribución de gastos por categoría"
-      className="motion-panel-in rounded-[1.5rem] border border-line bg-surface p-5 sm:p-6"
+      className="motion-panel-in rounded-[1.8rem] border border-line bg-surface p-5 shadow-[0_10px_30px_rgba(40,36,31,0.045)] sm:p-6"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h2 className="text-lg font-bold text-text">Gastos por categoría</h2>
+        <h2 className="text-base font-extrabold text-text">En qué se va</h2>
         <span className="text-[13px] text-muted">Toca una categoría para filtrar</span>
       </div>
 
@@ -40,7 +40,7 @@ export function CategoryBreakdown({
                 }
                 aria-pressed={isSelected}
                 className={[
-                  "motion-press block w-full rounded-xl border px-3.5 py-2.5 text-left transition-colors duration-150",
+                  "motion-press block w-full rounded-2xl border px-3.5 py-3 text-left transition-colors duration-150",
                   isSelected
                     ? "border-amber bg-amber-soft/50"
                     : "border-transparent bg-panel/60 hover:border-line-strong hover:bg-panel",
@@ -63,7 +63,7 @@ export function CategoryBreakdown({
 
                 <div
                   aria-hidden="true"
-                  className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface"
+                  className="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-surface"
                 >
                   <div
                     className="motion-bar h-full w-full rounded-full bg-amber"

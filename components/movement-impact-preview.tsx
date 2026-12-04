@@ -28,15 +28,18 @@ export function MovementImpactPreview({
   return (
     <aside
       aria-label="Simulador de impacto en presupuesto"
-      className="rounded-2xl border border-line bg-surface p-5 sm:p-6"
+      className="sticky top-28 rounded-[1.8rem] border border-line bg-panel/75 p-5 shadow-[0_10px_30px_rgba(40,36,31,0.045)] sm:p-6"
     >
-      <h2 className="text-base font-bold text-text">Impacto estimado</h2>
+      <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-amber-ink">
+        Antes de guardar
+      </p>
+      <h2 className="mt-1 text-base font-extrabold text-text">Impacto estimado</h2>
       <p className="mt-0.5 text-[13px] text-muted">
         Previsualización inmediata antes de confirmar el registro.
       </p>
 
       <div className="mt-4 space-y-3">
-        <div className="rounded-xl bg-panel p-3.5">
+        <div className="rounded-2xl border border-line/80 bg-surface p-3.5">
           <p className="text-[13px] font-semibold text-muted">Saldo disponible</p>
           <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2 tabular-nums">
             <span className="text-sm text-muted">
@@ -55,7 +58,7 @@ export function MovementImpactPreview({
           </div>
         </div>
 
-        <div className="rounded-xl bg-panel p-3.5">
+        <div className="rounded-2xl border border-line/80 bg-surface p-3.5">
           <div className="flex items-center justify-between gap-2 text-[13px]">
             <span className="font-semibold text-muted">Consumo presupuestal</span>
             <span className="font-bold text-text tabular-nums">

@@ -1,85 +1,59 @@
 ---
 name: Gestión de Gastos — MisGastos
-description: Sistema visual cálido y editorial (claro y oscuro automático según prefers-color-scheme) para registrar movimientos financieros offline con claridad inmediata.
+description: Sistema visual editorial fintech, cálido y táctil para administrar finanzas personales sin conexión.
 ---
 
 # Design System: Gestión de Gastos (`MisGastos`)
 
-## Overview
+## Dirección visual
 
-**Modo Impeccable:** `Navigate` — la interfaz usa una navegación superior clara, tarjetas agrupadas por contexto y una cartera visual editorial para registrar y revisar movimientos.
+Interfaz editorial de finanzas personales: papel marfil, tinta carbón, acento coral y matices de salvia. Evita la apariencia convencional de un panel de administración: combina titulares serif, cifras tabulares, superficies cálidas, navegación lateral y una barra flotante compacta en móvil.
 
-**Principios visuales:**
-- Superficies blancas delimitadas por bordes azulados `1px`, esquinas amplias y fondos de cielo muy claro.
-- Resumen principal destacado en una tarjeta azul profundo con cifras contrastantes.
-- Tema **claro y oscuro automático** mediante tokens CSS adaptativos a `prefers-color-scheme` (sin selector manual).
-- Cero tonos violeta o lavanda en toda la aplicación.
-- Cifras financieras siempre en `font-variant-numeric: tabular-nums` para alineación estable.
+## Color y temas
 
-## Color Tokens
+Los tokens de `app/globals.css` controlan las superficies, el texto, los acentos semánticos y los botones. El tema oscuro sigue `prefers-color-scheme`.
 
-### Light (`@media (prefers-color-scheme: light)` / default)
-- `--color-canvas`: `#F4F7FB` (lienzo azul cielo)
-- `--color-surface`: `#FFFFFF` (tarjetas y cabecera)
-- `--color-panel`: `#EAF0F6` (superficie secundaria / filtros / estados vacíos)
-- `--color-line`: `#D9E2EB` (bordes 1px)
-- `--color-line-strong`: `#BAC9D7` (bordes de inputs y controles)
-- `--color-text`: `#102A43` (texto principal azul profundo)
-- `--color-muted`: `#62748A` (metadatos y subtítulos)
+### Tema claro
 
-### Dark (`@media (prefers-color-scheme: dark)`)
-- `--color-canvas`: `#102033` (lienzo azul noche)
-- `--color-surface`: `#172A43` (tarjetas y cabecera)
-- `--color-panel`: `#203954` (superficie secundaria / controles)
-- `--color-line`: `#304862` (bordes 1px)
-- `--color-line-strong`: `#496681` (bordes de inputs y hover)
-- `--color-text`: `#F4F7FB` (texto principal blanco azulado)
-- `--color-muted`: `#B1C0CD` (metadatos y subtítulos)
+- Lienzo: `#F5F0E7`; superficies: `#FFFDF8`; paneles: `#EEE7DC`.
+- Texto principal: `#28241F`; texto secundario: `#766E62`.
+- Acción principal coral: `#BD4F3D`; ingresos/salud salvia: `#63816A`.
+- Gastos y avisos: `#C78D3D`; botón de gasto `#AD5C32`; errores/destructivo: `#B7473F`.
 
-### Semantic Accents (Light / Dark)
-- **Esmeralda (Positivo / Ingreso / Presupuesto / En línea / Acción primaria):**
-  - `--color-emerald`: `#059669` / dark `#10B981`
-  - `--color-emerald-hover`: `#047857` / dark `#059669`
-  - `--color-emerald-soft`: `#ECFDF5` / dark `#064E3B`
-  - `--color-emerald-ink`: `#065F46` / dark `#A7F3D0`
-  - Acción positiva usa azul cielo profundo claro/oscuro, no esmeralda tradicional.
-- **Ámbar (Gasto / Advertencia >= 80% / Modo Offline):**
-  - `--color-amber`: `#D97706` / dark `#F59E0B`
-  - `--color-amber-soft`: `#FFFBEB` / dark `#451A03`
-  - `--color-amber-ink`: `#92400E` / dark `#FDE68A`
-  - Botón CTA (`--color-btn-amber` / `--color-btn-amber-fg`): `#B45309` con `#FFFFFF` (`5.02:1`) en claro; `#F59E0B` con `#090F1A` (`9.6:1`) en oscuro
-- **Rojo (Eliminación / Exceso >= 100% / Error):**
-  - `--color-danger`: `#DC2626` / dark `#EF4444`
-  - `--color-danger-soft`: `#FEF2F2` / dark `#450A0A`
-  - `--color-danger-ink`: `#991B1B` / dark `#FECACA`
+### Tema oscuro
 
-## Typography
+- Lienzo: `#211F1B`; superficies: `#2B2822`; paneles: `#373229`.
+- Texto principal: `#F5EEE3`; texto secundario: `#B9AD9B`.
+- Coral, salvia, ámbar y rojo se aclaran para conservar contraste.
 
-- **UI / Display Font:** `Plus Jakarta Sans` (`@fontsource-variable/plus-jakarta-sans` WOFF2 local vía `next/font/local`, pesos `400–800`) — render 100% offline sin depender de descargas externas en build o runtime.
-- **Mono / Cifras auxiliares:** `tabular-nums` en montos, porcentajes y fechas.
-- **Escala fija:**
-  - Saldo protagonista: `1.875rem`–`2.25rem` (`700`, `tracking-tight`, `tabular-nums`)
-  - Títulos de sección (`h2`): `1.0625rem` (`700`)
-  - Cuerpo e inputs: `1rem` (`16px` mínimo en `<input>` / `<select>` para prevenir zoom forzado en iOS Safari)
-  - Etiquetas / metadatos: `0.8125rem` (`13px` piso mínimo legible)
+## Tipografía
 
-## Layout & Touch Ergonomics
+- UI: Plus Jakarta Sans, alojada localmente para mantener el uso offline.
+- Títulos principales: Georgia/serif, peso medio y espaciado compacto.
+- Importes, porcentajes y fechas: `font-variant-numeric: tabular-nums`.
+- Inputs y controles de formulario conservan un mínimo de 16 px para evitar el zoom automático en iOS.
 
-- **App Shell multisección responsive (`AppShell`):**
-  - En escritorio (`lg: >= 1024px`, `max-w-7xl`), la interfaz se divide en barra superior global (`ConnectionBadge`, `NotificationToggle`, `InstallPrompt`), rail lateral izquierdo de navegación + estado rápido, y área de trabajo amplia multi-columna sin desperdicio de márgenes.
-  - En móvil/tablet (`< 1024px`), barra superior compacta + navegación inferior fija (`pb-[env(safe-area-inset-bottom)]`) con botones de `>= 48px` (`min-h-12`) entre `Inicio`, `Nuevo`, `Lista` y `Ajustes`.
-- Todos los botones, enlaces, chips rápidos y acciones de fila mantienen tamaño táctil mínimo `44×44px` (`min-h-11`, `min-w-11`).
-- **4 interfaces dedicadas con jerarquía clara:**
-  1. **Resumen (`resumen`):** grid de 2 columnas con `Saldo Disponible`, `Presupuesto límite`, `Panorama del periodo` (`SummaryInsights` + últimos movimientos) y `Gastos por categoría` interactivo.
-  2. **Registrar (`registrar`):** captura o edición de movimiento junto a `Simulador de impacto estimado` (`MovementImpactPreview`) en tiempo real antes de guardar.
-  3. **Movimientos (`movimientos`):** historial dedicado con barra amplia de filtros (`Todos`/`Gastos`/`Ingresos`, selector de categoría, selector de orden, buscador y neto filtrado).
-  4. **Presupuesto y Datos (`presupuesto`):** configuración del presupuesto límite (con atajos), panel de alertas nativas del Service Worker (con botón de prueba), exportación CSV/respaldo JSON y acciones destructivas protegidas por `ConfirmDialog` (`role="alertdialog"`).
+## Estructura y componentes
 
-## Feedback & Motion
+- Header translúcido y persistente, con marca tipográfica e indicadores compactos.
+- Escritorio: rail lateral con las cuatro secciones y un resumen del saldo; área principal amplia con tarjetas editoriales.
+- Móvil: navegación inferior flotante, contrastada y adaptada a `safe-area-inset-bottom`.
+- Resumen: saldo como pieza visual principal, presupuesto, actividad, lectura del periodo y categorías interactivas.
+- Registro: selector de ingreso/gasto, importes rápidos, formulario y simulación de impacto.
+- Movimientos: búsqueda, filtros, orden, totales y acciones de editar/eliminar/deshacer.
+- Preferencias: presupuesto, alertas, importación/exportación y borrado protegido.
+- Los botones de acción usan coral, formas redondeadas y estados visibles; los valores financieros reciben jerarquía tipográfica.
 
-- **Modo Operate / Tesis de movimiento:** cada transición confirma acción, jerarquía o estado en `110ms–320ms` usando únicamente propiedades compuestas en GPU (`transform`, `opacity`, `clip-path`, `color`, `background-color`, `border-color`), sin animar geometrías de flujo (`width`, `height`, `top`, `left`) ni generar desplazamiento de layout.
-- **Momento focal:** las barras de progreso (`BudgetCard` y `CategoryBreakdown`) animan mediante `transform: scaleX(...)` con `origin-left` en `320ms cubic-bezier(0.16, 1, 0.3, 1)`, mientras paneles flotantes (`QuickGuidePanel`, `InstallPrompt`) usan revelación por cortina sólida `.motion-curtain-in` (`clip-path: inset(...)` + `translateY(-4px)` en `210ms`) para evitar sangrado visual sobre cifras subyacentes.
-- **Continuidad de lista sin replay:** únicamente elementos recién creados o restaurados animan con `.motion-item-in` (`220ms cubic-bezier(0.16, 1, 0.3, 1)`).
-- **Hover seguro y micro-interacción:** el área interactiva nunca huye bajo el puntero (`.motion-glyph-parent:hover .motion-glyph-child` solo desplaza el icono interno bajo `@media (hover: hover) and (pointer: fine)`), y `.motion-press` responde con `scale(0.985)` en `110ms`.
-- **Toasts (`3000 ms` exactos):** esquina inferior derecha en escritorio (`sm:bottom-6 sm:right-6`) y ancho completo inferior en móvil (`200ms` entrada / `160ms` salida), `aria-live="polite"`, botón **Deshacer** al eliminar movimiento o vaciar historial, y pausa al hover/focus.
-- **`prefers-reduced-motion: reduce`:** elimina desplazamientos espaciales (`translateY`, `scale`) y desactiva la cortina espacial `.motion-curtain-in` (aparición opaca inmediata para evitar transparencias sobre cifras subyacentes), conservando transiciones de color/opacidad en controles y notificaciones (`120ms–150ms`) para confirmar el estado.
+## Instalación PWA
+
+- El botón «Instalar» invoca el evento `beforeinstallprompt` cuando el navegador Chromium lo ofrece.
+- Si no está disponible, abre instrucciones apropiadas para el dispositivo; los navegadores no permiten forzar desde una web el diálogo nativo.
+- Safari en iOS requiere «Compartir» → «Agregar a pantalla de inicio».
+- El sitio publicado debe servirse por HTTPS y contar con un manifiesto e iconos válidos. La PWA instalada oculta el botón.
+
+## Interacción y accesibilidad
+
+- Acciones táctiles de al menos 44 px cuando sea posible; foco visible y estados `aria` preservados.
+- Animaciones breves para confirmar cambios; respetar `prefers-reduced-motion`.
+- Alertas, importaciones y acciones destructivas mantienen su feedback y confirmación existentes.
+- Los datos y funciones financieras permanecen locales; el cambio visual no altera su formato ni su persistencia.
