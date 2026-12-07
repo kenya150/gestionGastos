@@ -14,10 +14,10 @@ const ANY_ICON_SIZES = [
 export default function manifest(): MetadataRoute.Manifest {
   return {
     id: "/",
-    name: "Gestión de Gastos",
-    short_name: "MisGastos",
+    name: "App de Gastos",
+    short_name: "Control de Gastos",
     description:
-      "Cartera digital personal offline-first para administrar ingresos, gastos diarios y alertas de presupuesto.",
+      "Cartera offline-first para administrar ingresos, gastos diarios y alertas de presupuesto.",
     start_url: "/",
     scope: "/",
     display: "standalone",
