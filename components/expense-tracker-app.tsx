@@ -1,5 +1,4 @@
 "use client";
-
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowLeft, Plus } from "lucide-react";
 import { AppShell } from "@/components/app-shell";
@@ -109,6 +108,7 @@ export function ExpenseTrackerApp() {
     getStorageSnapshot,
     getServerStorageSnapshot,
   );
+
   const { showToast } = useToast();
   const { permission } = useNotificationPermission();
 
@@ -137,6 +137,7 @@ export function ExpenseTrackerApp() {
   const navigateToSection = useCallback((section: AppSection) => {
     setActiveSection(section);
     setShowGuide(false);
+
     if (typeof window !== "undefined") {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -144,7 +145,9 @@ export function ExpenseTrackerApp() {
 
   const markRecentMovement = useCallback((id: string) => {
     if (recentTimerRef.current) clearTimeout(recentTimerRef.current);
+
     setRecentMovementId(id);
+
     recentTimerRef.current = setTimeout(() => {
       setRecentMovementId((current) => (current === id ? null : current));
     }, 450);
@@ -187,10 +190,12 @@ export function ExpenseTrackerApp() {
   const counts = useMemo(() => {
     let income = 0;
     let expense = 0;
+
     for (const item of state.movements) {
       if (item.type === "income") income += 1;
       else expense += 1;
     }
+
     return {
       all: state.movements.length,
       income,
@@ -200,21 +205,27 @@ export function ExpenseTrackerApp() {
 
   const filteredMovements = useMemo(() => {
     const query = normalizeSearch(searchQuery);
+
     const filtered = state.movements.filter((item) => {
       if (filterType !== "all" && item.type !== filterType) return false;
       if (filterCategory !== "all" && item.category !== filterCategory) return false;
       if (!query) return true;
+
       const categoryLabel = getCategoryById(item.category).label;
+
       return normalizeSearch(`${item.concept} ${categoryLabel}`).includes(query);
     });
+
     return sortMovements(filtered, sortOrder);
   }, [state.movements, filterType, filterCategory, sortOrder, searchQuery]);
 
   const filteredNetCents = useMemo(() => {
     let net = 0;
+
     for (const item of filteredMovements) {
       net += item.type === "income" ? item.amountCents : -item.amountCents;
     }
+
     return net;
   }, [filteredMovements]);
 
@@ -272,6 +283,7 @@ export function ExpenseTrackerApp() {
         : addMovementToState(current, draft, nextId, nowIso);
 
       const nextSummary = persistAndEvaluateAlerts(nextState);
+
       markRecentMovement(nextId);
 
       if (targetId) {
@@ -291,6 +303,7 @@ export function ExpenseTrackerApp() {
         });
       } else {
         const exceeded = nextSummary.alertLevel === "exceeded";
+
         showToast({
           tone: exceeded ? "danger" : "warning",
           durationMs: DEFAULT_TOAST_DURATION_MS,
@@ -310,9 +323,11 @@ export function ExpenseTrackerApp() {
     (id: string) => {
       const current = getStorageSnapshot();
       const { nextState, removed, index } = removeMovementFromState(current, id);
+
       if (!removed) return;
 
       persistAndEvaluateAlerts(nextState);
+
       if (editingId === id) {
         setEditingId(null);
       }
@@ -329,8 +344,10 @@ export function ExpenseTrackerApp() {
           onClick: () => {
             const latest = getStorageSnapshot();
             const restored = restoreMovementInState(latest, removed, index);
+
             persistAndEvaluateAlerts(restored);
             markRecentMovement(removed.id);
+
             showToast({
               tone: "success",
               durationMs: DEFAULT_TOAST_DURATION_MS,
@@ -349,6 +366,7 @@ export function ExpenseTrackerApp() {
     (limitCents: number) => {
       const current = getStorageSnapshot();
       const nextState = updateBudgetLimitInState(current, limitCents);
+
       persistAndEvaluateAlerts(nextState);
 
       showToast({
@@ -376,6 +394,7 @@ export function ExpenseTrackerApp() {
     }
 
     let nextPermission = getNotificationPermissionStatus();
+
     if (nextPermission === "default") {
       nextPermission = await requestBudgetPermission();
       notifyPermissionStatusChange();
@@ -388,13 +407,16 @@ export function ExpenseTrackerApp() {
         ...current,
         notifications: { enabled: false, lastNotifiedThreshold: null },
       });
+
       showToast({
         tone: "warning",
         durationMs: DEFAULT_TOAST_DURATION_MS,
         dedupeKey: "alerts:toggle",
         title: "Permiso de notificaciones denegado",
-        description: "Puedes habilitarlas en la configuración del navegador; la app sigue activa.",
+        description:
+          "Puedes habilitarlas en la configuración del navegador; la app sigue activa.",
       });
+
       return;
     }
 
@@ -406,10 +428,12 @@ export function ExpenseTrackerApp() {
         title: "Permiso pendiente",
         description: "Autoriza las notificaciones para recibir alertas al llegar al 80%.",
       });
+
       return;
     }
 
     const nextEnabled = !current.notifications.enabled;
+
     if (nextEnabled) {
       persistAndEvaluateAlerts({
         ...current,
@@ -418,6 +442,7 @@ export function ExpenseTrackerApp() {
           lastNotifiedThreshold: null,
         },
       });
+
       showToast({
         tone: "success",
         durationMs: DEFAULT_TOAST_DURATION_MS,
@@ -433,6 +458,7 @@ export function ExpenseTrackerApp() {
           lastNotifiedThreshold: null,
         },
       });
+
       showToast({
         tone: "warning",
         durationMs: DEFAULT_TOAST_DURATION_MS,
@@ -445,6 +471,7 @@ export function ExpenseTrackerApp() {
 
   const handleSendTestAlert = useCallback(async () => {
     const result = await dispatchTestAlertViaServiceWorker(summary);
+
     if (result.dispatched) {
       showToast({
         tone: "success",
@@ -482,6 +509,7 @@ export function ExpenseTrackerApp() {
   const handleFilterTypeChange = useCallback(
     (nextType: MovementFilterType) => {
       setFilterType(nextType);
+
       if (
         filterCategory !== "all" &&
         nextType !== "all" &&
@@ -496,6 +524,7 @@ export function ExpenseTrackerApp() {
   const handleSelectBreakdownCategory = useCallback(
     (category: MovementFilterCategory) => {
       setFilterCategory(category);
+
       if (category !== "all") {
         setFilterType("expense");
         navigateToSection("movimientos");
@@ -514,14 +543,18 @@ export function ExpenseTrackerApp() {
   const handleLoadSampleMovements = useCallback(() => {
     const current = getStorageSnapshot();
     const samples = createSampleMovements();
+
     const nextState = replaceMovementsInState(current, [
       ...samples,
       ...current.movements,
     ]);
+
     persistAndEvaluateAlerts(nextState);
+
     if (samples[0]) {
       markRecentMovement(samples[0].id);
     }
+
     showToast({
       tone: "success",
       durationMs: DEFAULT_TOAST_DURATION_MS,
@@ -534,11 +567,13 @@ export function ExpenseTrackerApp() {
   const handleExportCsv = useCallback(() => {
     const current = getStorageSnapshot();
     const dateStamp = new Date().toISOString().slice(0, 10);
+
     downloadTextFile(
       `misgastos-${dateStamp}.csv`,
       serializeMovementsToCsv(current.movements),
       "text/csv;charset=utf-8",
     );
+
     showToast({
       tone: "success",
       durationMs: DEFAULT_TOAST_DURATION_MS,
@@ -551,11 +586,13 @@ export function ExpenseTrackerApp() {
   const handleExportJson = useCallback(() => {
     const current = getStorageSnapshot();
     const dateStamp = new Date().toISOString().slice(0, 10);
+
     downloadTextFile(
       `misgastos-respaldo-${dateStamp}.json`,
       serializeStateToJson(current),
       "application/json;charset=utf-8",
     );
+
     showToast({
       tone: "success",
       durationMs: DEFAULT_TOAST_DURATION_MS,
@@ -570,6 +607,7 @@ export function ExpenseTrackerApp() {
       persistAndEvaluateAlerts(nextState);
       setEditingId(null);
       handleResetFilters();
+
       showToast({
         tone: "success",
         durationMs: DEFAULT_TOAST_DURATION_MS,
@@ -584,9 +622,11 @@ export function ExpenseTrackerApp() {
   const handleImportJsonFile = useCallback(
     async (file: File) => {
       const current = getStorageSnapshot();
+
       try {
         const text = await file.text();
         const result = parseImportedBackupJson(text, current.notifications);
+
         if (!result.ok) {
           showToast({
             tone: "danger",
@@ -595,6 +635,7 @@ export function ExpenseTrackerApp() {
             title: "No se pudo importar el respaldo",
             description: result.error,
           });
+
           return;
         }
 
@@ -609,6 +650,7 @@ export function ExpenseTrackerApp() {
             importedMovements: result.importedMovements,
             currentCount: current.movements.length,
           });
+
           return;
         }
 
@@ -628,10 +670,12 @@ export function ExpenseTrackerApp() {
 
   const executeClearMovements = useCallback(() => {
     const current = getStorageSnapshot();
+
     if (current.movements.length === 0) return;
 
     const previousMovements = current.movements;
     const clearedState = replaceMovementsInState(current, []);
+
     persistAndEvaluateAlerts(clearedState);
     setEditingId(null);
 
@@ -646,9 +690,11 @@ export function ExpenseTrackerApp() {
         label: "Deshacer",
         onClick: () => {
           const latest = getStorageSnapshot();
+
           persistAndEvaluateAlerts(
             replaceMovementsInState(latest, previousMovements),
           );
+
           showToast({
             tone: "success",
             durationMs: DEFAULT_TOAST_DURATION_MS,
@@ -669,6 +715,7 @@ export function ExpenseTrackerApp() {
         updatedAt: new Date().toISOString(),
       },
     });
+
     setEditingId(null);
     setDraftPreview({ type: "expense", amountCents: null });
     handleResetFilters();
@@ -684,6 +731,7 @@ export function ExpenseTrackerApp() {
 
   const handleConfirmDialogAccept = useCallback(() => {
     if (!confirmState) return;
+
     const currentAction = confirmState;
     setConfirmState(null);
 
@@ -692,12 +740,21 @@ export function ExpenseTrackerApp() {
     } else if (currentAction.kind === "reset-app") {
       executeResetApp();
     } else if (currentAction.kind === "import-overwrite") {
-      applyImportedState(currentAction.nextState, currentAction.importedMovements);
+      applyImportedState(
+        currentAction.nextState,
+        currentAction.importedMovements,
+      );
     }
-  }, [applyImportedState, confirmState, executeClearMovements, executeResetApp]);
+  }, [
+    applyImportedState,
+    confirmState,
+    executeClearMovements,
+    executeResetApp,
+  ]);
 
   const confirmCopy = useMemo(() => {
     if (!confirmState) return null;
+
     if (confirmState.kind === "clear-history") {
       return {
         title: "¿Vaciar todo el historial?",
@@ -706,6 +763,7 @@ export function ExpenseTrackerApp() {
         tone: "danger" as const,
       };
     }
+
     if (confirmState.kind === "reset-app") {
       return {
         title: "¿Restablecer toda la aplicación?",
@@ -714,6 +772,7 @@ export function ExpenseTrackerApp() {
         tone: "danger" as const,
       };
     }
+
     return {
       title: "¿Reemplazar datos actuales con el respaldo?",
       description: `Actualmente tienes ${confirmState.currentCount} movimientos registrados. Al importar el respaldo JSON se reemplazarán por ${confirmState.importedMovements} movimientos y el presupuesto del archivo.`,
@@ -721,6 +780,12 @@ export function ExpenseTrackerApp() {
       tone: "emerald" as const,
     };
   }, [confirmState, summary.budgetLimitCents]);
+
+  const actionButtonClass =
+    "motion-press inline-flex min-h-11 items-center justify-center gap-2 border border-transparent rounded-md bg-btn-emerald px-5 py-2.5 text-sm font-bold text-btn-emerald-fg shadow-sm transition-colors hover:bg-btn-emerald-hover";
+
+  const secondaryButtonClass =
+    "motion-press inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line-strong bg-surface px-4 py-2 text-sm font-bold text-text shadow-sm transition-colors hover:bg-panel";
 
   return (
     <AppShell
@@ -741,17 +806,17 @@ export function ExpenseTrackerApp() {
       }
     >
       {activeSection === "resumen" ? (
-        <div className="space-y-7 lg:space-y-8">
-          <div className="relative flex flex-wrap items-center justify-between gap-3">
+        <div className="space-y-6 lg:space-y-8">
+          <section className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
             <div>
-              <p className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-ink">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-ink">
                 Tu espacio financiero
               </p>
-              <h1 className="text-3xl leading-tight text-text sm:text-4xl">
+              <h1 className="text-3xl font-bold leading-tight text-text sm:text-4xl">
                 Resumen financiero
               </h1>
-              <p className="mt-1 max-w-xl text-sm text-muted">
-                Una vista sencilla de tu dinero, tus hábitos y lo que viene después.
+              <p className="mt-2 max-w-xl text-sm text-muted">
+                Consulta el estado de tu dinero, organiza tus gastos y mantén el control de tu presupuesto.
               </p>
             </div>
 
@@ -760,14 +825,15 @@ export function ExpenseTrackerApp() {
                 open={showGuide}
                 onToggle={() => setShowGuide((prev) => !prev)}
               />
+
               <button
                 type="button"
                 onClick={() => navigateToSection("registrar")}
                 data-testid="quick-new-movement-button"
-                className="motion-press inline-flex min-h-12 items-center gap-2 rounded-full bg-btn-emerald px-5 py-2.5 text-sm font-bold text-btn-emerald-fg shadow-[0_8px_20px_rgba(189,79,61,0.2)] hover:bg-btn-emerald-hover"
+                className={actionButtonClass}
               >
                 <Plus className="size-4" strokeWidth={2.4} aria-hidden="true" />
-                <span>Nuevo movimiento</span>
+                Nuevo movimiento
               </button>
             </div>
 
@@ -778,52 +844,123 @@ export function ExpenseTrackerApp() {
                 onLoadSample={handleLoadSampleMovements}
               />
             ) : null}
-          </div>
+          </section>
 
-          <div className="grid grid-cols-1 gap-6 xl:grid-cols-12 xl:items-start">
-            <div className="space-y-6 xl:col-span-8">
-              <SummaryMetrics summary={summary} />
-              <BudgetCard summary={summary} onUpdateBudget={handleUpdateBudget} />
-              <SummaryInsights
-                insights={insights}
-                recentMovements={state.movements.slice(0, 5)}
-                onGoToRegister={() => navigateToSection("registrar")}
-                onGoToHistory={() => navigateToSection("movimientos")}
-                onLoadSample={handleLoadSampleMovements}
-              />
+          <SummaryMetrics summary={summary} />
+
+          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12 xl:items-start">
+            <div className="space-y-5 xl:col-span-8">
+              <section className="overflow-hidden rounded-lg border border-line bg-surface p-4 shadow-sm sm:p-6">
+                <div className="mb-4 border-b border-line pb-3">
+                  <p className="text-xs font-bold uppercase tracking-wider text-muted">
+                    Control de presupuesto
+                  </p>
+                  <h2 className="mt-1 text-lg font-bold text-text">
+                    Tu límite de gastos
+                  </h2>
+                </div>
+
+                <BudgetCard
+                  summary={summary}
+                  onUpdateBudget={handleUpdateBudget}
+                />
+              </section>
+
+              <section className="overflow-hidden rounded-lg border border-line bg-surface p-4 shadow-sm sm:p-6">
+                <div className="mb-4 border-b border-line pb-3">
+                  <p className="text-xs font-bold uppercase tracking-wider text-muted">
+                    Análisis
+                  </p>
+                  <h2 className="mt-1 text-lg font-bold text-text">
+                    Actividad financiera
+                  </h2>
+                </div>
+
+                <SummaryInsights
+                  insights={insights}
+                  recentMovements={state.movements.slice(0, 5)}
+                  onGoToRegister={() => navigateToSection("registrar")}
+                  onGoToHistory={() => navigateToSection("movimientos")}
+                  onLoadSample={handleLoadSampleMovements}
+                />
+              </section>
             </div>
 
-            <div className="space-y-6 xl:col-span-4">
-              <CategoryBreakdown
-                items={categoryBreakdown}
-                activeCategory={filterCategory}
-                onSelectCategory={handleSelectBreakdownCategory}
-              />
-
-              {categoryBreakdown.length === 0 ? (
-                <section className="rounded-[1.65rem] border border-line bg-surface p-5 shadow-sm sm:p-6">
-                  <h2 className="text-base font-bold text-text">Gastos por categoría</h2>
-                  <p className="mt-1.5 text-sm text-muted">
-                    Aquí verás cómo se distribuyen tus egresos por categoría en cuanto registres tu primer gasto.
+            <div className="space-y-5 xl:col-span-4">
+              <section className="overflow-hidden rounded-lg border border-line bg-surface p-4 shadow-sm sm:p-5">
+                <div className="mb-4 border-b border-line pb-3">
+                  <p className="text-xs font-bold uppercase tracking-wider text-muted">
+                    Distribución
                   </p>
-                </section>
-              ) : null}
+                  <h2 className="mt-1 text-lg font-bold text-text">
+                    Gastos por categoría
+                  </h2>
+                </div>
+
+                {categoryBreakdown.length > 0 ? (
+                  <CategoryBreakdown
+                    items={categoryBreakdown}
+                    activeCategory={filterCategory}
+                    onSelectCategory={handleSelectBreakdownCategory}
+                  />
+                ) : (
+                  <div className="border border-dashed border-line-strong bg-panel p-5">
+                    <p className="text-sm font-semibold text-text">
+                      Todavía no hay gastos registrados.
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                      Cuando registres tu primer gasto, aquí podrás consultar cómo se distribuye tu dinero por categoría.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => navigateToSection("registrar")}
+                      className={`${secondaryButtonClass} mt-4 w-full`}
+                    >
+                      <Plus className="size-4" />
+                      Registrar gasto
+                    </button>
+                  </div>
+                )}
+              </section>
+
+              <section className="rounded-lg border border-line bg-panel p-4 sm:p-5">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted">
+                  Resumen de actividad
+                </p>
+                <div className="mt-4 grid grid-cols-2 gap-3">
+                  <div className="border border-line bg-surface p-3">
+                    <p className="text-xs text-muted">Ingresos</p>
+                    <p className="mt-1 text-2xl font-bold text-text">
+                      {counts.income}
+                    </p>
+                  </div>
+                  <div className="border border-line bg-surface p-3">
+                    <p className="text-xs text-muted">Gastos</p>
+                    <p className="mt-1 text-2xl font-bold text-text">
+                      {counts.expense}
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-3 text-xs text-muted">
+                  {counts.all} movimientos registrados en total.
+                </p>
+              </section>
             </div>
           </div>
         </div>
       ) : null}
 
       {activeSection === "registrar" ? (
-        <div className="space-y-7">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-6">
+          <section className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
             <div>
-              <p className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-ink">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-ink">
                 Captura rápida
               </p>
-              <h1 className="text-3xl leading-tight text-text sm:text-4xl">
+              <h1 className="text-3xl font-bold leading-tight text-text sm:text-4xl">
                 {editingMovement ? "Ajustar movimiento" : "Nuevo movimiento"}
               </h1>
-              <p className="mt-1 max-w-xl text-sm text-muted">
+              <p className="mt-2 max-w-xl text-sm text-muted">
                 Cada ingreso y gasto queda guardado en este dispositivo, incluso sin conexión.
               </p>
             </div>
@@ -831,14 +968,14 @@ export function ExpenseTrackerApp() {
             <button
               type="button"
               onClick={() => navigateToSection("resumen")}
-              className="motion-press inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong bg-surface px-4 py-2 text-[13px] font-bold text-text shadow-sm hover:bg-panel"
+              className={secondaryButtonClass}
             >
               <ArrowLeft className="size-4" strokeWidth={2} aria-hidden="true" />
-              <span>Volver al resumen</span>
+              Volver al resumen
             </button>
-          </div>
+          </section>
 
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-7">
               <MovementForm
                 key={editingMovement?.id ?? "new"}
@@ -858,7 +995,9 @@ export function ExpenseTrackerApp() {
                     ? editingMovement.type
                     : draftPreview.type
                 }
-                hasValidAmount={Boolean(draftPreview.amountCents && draftPreview.amountCents > 0)}
+                hasValidAmount={Boolean(
+                  draftPreview.amountCents && draftPreview.amountCents > 0,
+                )}
               />
             </div>
           </div>
@@ -866,16 +1005,16 @@ export function ExpenseTrackerApp() {
       ) : null}
 
       {activeSection === "movimientos" ? (
-        <div className="space-y-7">
-          <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-6">
+          <section className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
             <div>
-              <p className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-ink">
+              <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-ink">
                 Tu actividad
               </p>
-              <h1 className="text-3xl leading-tight text-text sm:text-4xl">
+              <h1 className="text-3xl font-bold leading-tight text-text sm:text-4xl">
                 Movimientos
               </h1>
-              <p className="mt-1 max-w-xl text-sm text-muted">
+              <p className="mt-2 max-w-xl text-sm text-muted">
                 Revisa cada entrada y salida, encuentra un detalle o corrige un registro.
               </p>
             </div>
@@ -883,12 +1022,12 @@ export function ExpenseTrackerApp() {
             <button
               type="button"
               onClick={() => navigateToSection("registrar")}
-              className="motion-press inline-flex min-h-12 items-center gap-2 rounded-full bg-btn-emerald px-5 py-2.5 text-sm font-bold text-btn-emerald-fg shadow-[0_8px_20px_rgba(189,79,61,0.2)] hover:bg-btn-emerald-hover"
+              className={actionButtonClass}
             >
               <Plus className="size-4" strokeWidth={2.2} aria-hidden="true" />
-              <span>Nuevo movimiento</span>
+              Nuevo movimiento
             </button>
-          </div>
+          </section>
 
           <MovementFilters
             filterType={filterType}
@@ -920,26 +1059,29 @@ export function ExpenseTrackerApp() {
       ) : null}
 
       {activeSection === "presupuesto" ? (
-        <div className="space-y-7">
-        <div>
-          <p className="mb-1 text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-ink">
-            Preferencias
-          </p>
-          <h1 className="text-3xl leading-tight text-text sm:text-4xl">
-            Control y respaldo
-            </h1>
-          <p className="mt-1 max-w-2xl text-sm text-muted">
-            Configura tu límite, administra avisos y conserva una copia de tus datos.
+        <div className="space-y-6">
+          <section className="border-b border-line pb-5">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-amber-ink">
+              Preferencias
             </p>
-          </div>
+            <h1 className="text-3xl font-bold leading-tight text-text sm:text-4xl">
+              Control y respaldo
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm text-muted">
+              Configura tu límite, administra avisos y conserva una copia de tus datos.
+            </p>
+          </section>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-6 lg:col-span-6">
-              <BudgetCard
-                summary={summary}
-                onUpdateBudget={handleUpdateBudget}
-                showQuickPresets
-              />
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-start">
+            <div className="space-y-5 lg:col-span-6">
+              <section className="rounded-lg border border-line bg-surface p-4 shadow-sm sm:p-5">
+                <BudgetCard
+                  summary={summary}
+                  onUpdateBudget={handleUpdateBudget}
+                  showQuickPresets
+                />
+              </section>
+
               <NotificationsPanel
                 permission={permission}
                 alertsEnabled={state.notifications.enabled}
@@ -949,7 +1091,7 @@ export function ExpenseTrackerApp() {
               />
             </div>
 
-            <div className="space-y-6 lg:col-span-6">
+            <div className="space-y-5 lg:col-span-6">
               <DataTools
                 hasMovements={state.movements.length > 0}
                 onExportCsv={handleExportCsv}
